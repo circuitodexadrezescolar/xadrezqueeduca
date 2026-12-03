@@ -1,0 +1,12 @@
+{
+  "name": "Xadrez que Educa",
+  "short_name": "Xadrez que Educa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#061331",
+  "theme_color": "#061331",
+  "icons": [
+    { "src": "assets/img/logos/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/logos/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
