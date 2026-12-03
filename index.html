@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xadrez que Educa | Uma jogada que transforma vidas</title>
+  <meta name="description" content="Conheça o Xadrez que Educa e descubra como destinar parte do seu Imposto de Renda para apoiar a educação e transformar vidas por meio do esporte.">
+  <meta name="theme-color" content="#061331">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <!-- PENDENTE: troque SEU-USUARIO.github.io/xadrez-que-educa pela URL definitiva (aqui e em assets/js/config.js) -->
+  <link rel="canonical" href="https://SEU-USUARIO.github.io/xadrez-que-educa/">
+
+  <!-- Open Graph / WhatsApp / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Xadrez que Educa">
+  <meta property="og:title" content="Xadrez que Educa | Uma jogada que transforma vidas">
+  <meta property="og:description" content="Seu imposto. Nosso futuro. Destine parte do seu Imposto de Renda ao Xadrez que Educa por meio da Lei de Incentivo ao Esporte.">
+  <meta property="og:url" content="https://SEU-USUARIO.github.io/xadrez-que-educa/">
+  <meta property="og:image" content="https://SEU-USUARIO.github.io/xadrez-que-educa/assets/img/artes/og-compartilhamento.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xadrez que Educa — Uma jogada que transforma vidas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xadrez que Educa | Uma jogada que transforma vidas">
+  <meta name="twitter:description" content="Destine parte do seu Imposto de Renda ao Xadrez que Educa por meio da Lei de Incentivo ao Esporte.">
+  <meta name="twitter:image" content="https://SEU-USUARIO.github.io/xadrez-que-educa/assets/img/artes/og-compartilhamento.jpg">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fotos/foto-05.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Clube de Xadrez de Goiás",
+    "taxID": "26.337.309/0001-65",
+    "address": { "@type": "PostalAddress", "addressLocality": "Goianira", "addressRegion": "GO", "addressCountry": "BR" },
+    "telephone": "+55 62 98477-4698",
+    "makesOffer": { "@type": "Offer", "name": "Projeto Xadrez que Educa — Lei de Incentivo ao Esporte" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ SPRITE: peças e ícones ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-blue" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#061331"/><stop offset=".28" stop-color="#123C99"/>
+        <stop offset=".46" stop-color="#2196E8"/><stop offset=".56" stop-color="#9bd3ff"/>
+        <stop offset=".72" stop-color="#0057D9"/><stop offset="1" stop-color="#061331"/>
+      </linearGradient>
+      <linearGradient id="g-white" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#5d79b3"/><stop offset=".3" stop-color="#dbe7ff"/>
+        <stop offset=".5" stop-color="#ffffff"/><stop offset=".75" stop-color="#b9cbef"/>
+        <stop offset="1" stop-color="#3b5a9c"/>
+      </linearGradient>
+      <linearGradient id="g-gold" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#6b5200"/><stop offset=".3" stop-color="#e0b800"/>
+        <stop offset=".5" stop-color="#FFF4A8"/><stop offset=".68" stop-color="#FFDC00"/>
+        <stop offset="1" stop-color="#5e4800"/>
+      </linearGradient>
+      <linearGradient id="g-shine" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <symbol id="pc-pawn" viewBox="0 0 100 160">
+      <g style="fill:var(--pf,url(#g-blue))">
+        <rect x="16" y="138" width="68" height="16" rx="7"/>
+        <path d="M24 140 Q28 122 38 116 H62 Q72 122 76 140 Z"/>
+        <path d="M38 118 Q45 100 42 88 H58 Q55 100 62 118 Z"/>
+        <rect x="32" y="80" width="36" height="10" rx="5"/>
+        <circle cx="50" cy="62" r="20"/>
+      </g>
+      <ellipse cx="44" cy="55" rx="6" ry="9" fill="url(#g-shine)"/>
+    </symbol>
+    <symbol id="pc-king" viewBox="0 0 100 200">
+      <g style="fill:var(--pf,url(#g-blue))">
+        <rect x="12" y="178" width="76" height="18" rx="8"/>
+        <path d="M20 180 Q24 160 36 152 H64 Q76 160 80 180 Z"/>
+        <path d="M36 154 Q44 120 40 80 H60 Q56 120 64 154 Z"/>
+        <rect x="30" y="72" width="40" height="11" rx="5"/>
+        <path d="M30 72 Q24 52 34 44 H66 Q76 52 70 72 Z"/>
+        <rect x="27" y="38" width="46" height="9" rx="4"/>
+        <rect x="45" y="4" width="10" height="34" rx="3"/>
+        <rect x="36" y="13" width="28" height="9" rx="3"/>
+      </g>
+      <path d="M41 84 Q43 120 39 150" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-rook" viewBox="0 0 100 170">
+      <g style="fill:var(--pf,url(#g-blue))">
+        <rect x="14" y="148" width="72" height="17" rx="8"/>
+        <path d="M22 150 Q26 134 36 128 H64 Q74 134 78 150 Z"/>
+        <path d="M34 130 L38 66 H62 L66 130 Z"/>
+        <rect x="28" y="58" width="44" height="11" rx="4"/>
+        <path d="M26 58 V24 H38 V36 H45 V24 H55 V36 H62 V24 H74 V58 Z"/>
+      </g>
+      <path d="M41 70 L38 126" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-knight" viewBox="0 0 100 170">
+      <g style="fill:var(--pf,url(#g-blue))">
+        <rect x="14" y="148" width="72" height="17" rx="8"/>
+        <path d="M20 150 Q24 134 34 128 H68 Q78 134 82 150 Z"/>
+        <path d="M30 130 Q26 106 40 92 Q48 84 44 76 L32 82 Q22 84 20 76 Q20 68 28 58 L40 40 Q42 30 50 26 L54 14 L60 26 Q80 34 82 64 Q84 98 72 130 Z"/>
+      </g>
+      <circle cx="48" cy="46" r="3.4" fill="#061331"/>
+      <path d="M62 34 Q76 46 74 78" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-queen" viewBox="0 0 100 190">
+      <g style="fill:var(--pf,url(#g-blue))">
+        <rect x="12" y="168" width="76" height="18" rx="8"/>
+        <path d="M20 170 Q24 150 36 142 H64 Q76 150 80 170 Z"/>
+        <path d="M36 144 Q44 112 41 74 H59 Q56 112 64 144 Z"/>
+        <rect x="30" y="66" width="40" height="11" rx="5"/>
+        <path d="M30 66 L22 30 L38 46 L50 22 L62 46 L78 30 L70 66 Z"/>
+        <circle cx="22" cy="28" r="6"/><circle cx="50" cy="18" r="7"/><circle cx="78" cy="28" r="6"/>
+      </g>
+      <path d="M42 78 Q44 112 40 140" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Ícones de linha (24x24) -->
+    <symbol id="i-logic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="12" r="2.4"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M6.8 7.3 10.2 10.6M17.2 7.3 13.8 10.6M10.4 13.6 7.6 17.3M13.6 13.6 16.4 17.3"/></g></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></g></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5"/><path d="M15.5 5H18v2.5"/><circle cx="3.5" cy="20" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-discipline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 15l2.4 2.3L15.8 12.6"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3Z"/><path d="M6.5 12h3l1.4-2.6 2.2 4.6 1.4-2H18"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="9.5" r="2.3"/><circle cx="19" cy="9.5" r="2.3"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20M1.8 18.5v-.6A3.6 3.6 0 0 1 6 14.4M22.2 18.5v-.6A3.6 3.6 0 0 0 18 14.4"/></g></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect x="7.5" y="5.5" width="9" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></g></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4.5 9.5h15M6 10v7M10 10v7M14 10v7M18 10v7M3.5 20h17M4.5 17.5h15"/></g></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.5h13v19l-2.2-1.5-2.1 1.5-2.2-1.5-2.2 1.5-2.1-1.5-2.2 1.5Z"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 16.5h5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7 10l5 5 5-5M4 19.5h16"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18M11 12.5v2h2v-2"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-students" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5 12 4l10 4.5-10 4.5Z"/><path d="M6 10.5v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M21 9v6"/></g></symbol>
+    <symbol id="i-whats" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2a13 13 0 0 0 6.4 1.6c7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.2-3.8-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.1 10 10 5.3 16 5.3S26.9 10 26.9 15.8 22 26.3 16 26.3Zm6-7.8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5l-.7-.4Z"/></symbol>
+  </defs></svg>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Xadrez que Educa — início">
+        <img src="assets/img/logos/xadrez-que-educa-256.png" alt="" width="44" height="44" data-logo="project">
+        <span class="brand-text"><strong>Xadrez</strong> que Educa</span>
+      </a>
+      <nav class="main-nav" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#projeto">Projeto</a></li>
+          <li><a href="#lei">Incentivo</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#como-contribuir">Como contribuir</a></li>
+          <li><a href="#transparencia">Transparência</a></li>
+          <li><a href="#contadores">Contadores</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="#" data-wa="pf">Quero contribuir</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Abrir menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow glow-a"></div><div class="glow glow-b"></div>
+        <div class="board-floor"><div class="board-grid"></div></div>
+        <div class="light-rays"></div>
+      </div>
+
+      <div class="hero-pieces" aria-hidden="true">
+        <svg class="piece p-king" data-depth="0.35" style="--pf:url(#g-white)"><use href="#pc-king"/></svg>
+        <svg class="piece p-knight" data-depth="0.6"><use href="#pc-knight"/></svg>
+        <svg class="piece p-pawn" data-depth="0.9" style="--pf:url(#g-gold)"><use href="#pc-pawn"/></svg>
+        <svg class="piece p-rook" data-depth="0.45"><use href="#pc-rook"/></svg>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot"></span> Lei de Incentivo ao Esporte · Desporto Educacional</p>
+          <h1 id="hero-title" class="hero-title reveal">
+            <span class="line">Uma jogada que</span>
+            <span class="line accent">transforma vidas.</span>
+          </h1>
+          <p class="hero-slogan reveal">Seu imposto. <em>Nosso futuro.</em></p>
+          <p class="hero-lead reveal">Apoie o Xadrez que Educa e ajude a transformar educação em oportunidade.</p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-primary btn-lg" href="#" data-wa="pf">
+              <svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg> Quero contribuir
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#simulador">
+              <svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg> Simular minha contribuição
+            </a>
+          </div>
+          <ul class="hero-stats reveal" aria-label="Destaques do projeto">
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-students"/></svg>
+              <div><strong><span data-count="1200" data-bind-count="project.students">1.200</span></strong><span>alunos atendidos</span></div>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+              <div><strong>Aprovado</strong><span>pelo Ministério do Esporte</span></div>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+              <div><strong data-bind="funding.deadline" data-format="date">15/09/2027</strong><span>captação até</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" data-parallax="0.06">
+          <figure class="hero-photo main" data-photo="hero">
+            <img src="assets/img/fotos/foto-05.webp" alt="Estudante pensativa, com a mão na cabeça, analisa a partida" width="899" height="1599" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="hero-photo mini mini-a" data-photo="heroSecondary.0">
+            <img src="assets/img/fotos/foto-02-thumb.webp" alt="" width="405" height="720" loading="lazy" decoding="async">
+          </figure>
+          <figure class="hero-photo mini mini-b" data-photo="heroSecondary.1">
+            <img src="assets/img/fotos/foto-09-thumb.webp" alt="" width="405" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="hero-badge">
+            <img src="assets/img/logos/xadrez-que-educa-256.png" alt="Logomarca Xadrez que Educa" width="120" height="120" data-logo="project">
+          </div>
+          <div class="hero-tag"><span>Registro</span><strong data-bind="project.registry">2501604</strong></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#projeto" aria-label="Rolar para conhecer o projeto"><span></span></a>
+    </section>
+
+    <!-- ============ 2. CONHEÇA O PROJETO ============ -->
+    <section class="section section-about" id="projeto" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media reveal" data-parallax="0.04">
+          <figure class="about-photo a1" data-photo="about.0"><img src="assets/img/fotos/foto-10.webp" alt="Visão ampla da sala com várias partidas acontecendo ao mesmo tempo" width="1599" height="899" loading="lazy" decoding="async"></figure>
+          <figure class="about-photo a2" data-photo="about.1"><img src="assets/img/fotos/foto-04-thumb.webp" alt="Estudantes jogam xadrez lado a lado; uma delas sorri ao analisar o tabuleiro" width="405" height="720" loading="lazy" decoding="async"></figure>
+          <figure class="about-photo a3" data-photo="about.2"><img src="assets/img/fotos/foto-16-thumb.webp" alt="Dois meninos sorriem durante uma partida de xadrez" width="405" height="720" loading="lazy" decoding="async"></figure>
+          <div class="about-counter">
+            <strong><span data-count="1200" data-bind-count="project.students">1.200</span></strong>
+            <span>estudantes protagonistas<br>de cada jogada</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="kicker reveal">Conheça o projeto</p>
+          <h2 id="about-title" class="section-title reveal">Muito além do <span class="hl">tabuleiro.</span></h2>
+          <p class="lead reveal">O Xadrez que Educa é uma iniciativa de transformação social e educacional que utiliza o xadrez como ferramenta de desenvolvimento humano.</p>
+          <p class="reveal">Atualmente, o projeto atende aproximadamente <strong><span data-bind="project.students" data-format="int">1.200</span> estudantes</strong>, promovendo oportunidades de aprendizagem, convivência, inclusão e desenvolvimento por meio do esporte.</p>
+          <ul class="facts reveal">
+            <li><span>Proponente</span><strong data-bind="project.proponent">Clube de Xadrez de Goiás</strong></li>
+            <li><span>Escola apresentada</span><strong data-bind="project.school">Escola Municipal Caraíbas</strong></li>
+            <li><span>Manifestação desportiva</span><strong data-bind="project.category">Desporto Educacional</strong></li>
+          </ul>
+          <a class="btn btn-ghost reveal" href="#galeria">Ver os estudantes em ação →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. IMPACTO NA EDUCAÇÃO ============ -->
+    <section class="section section-impact" id="impacto" aria-labelledby="impact-title">
+      <div class="checker-band" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head center">
+          <p class="kicker reveal">Impacto na educação</p>
+          <h2 id="impact-title" class="section-title reveal">Competências que o xadrez <span class="hl">coloca em jogo.</span></h2>
+          <p class="section-sub reveal">Em cada partida, os estudantes exercitam habilidades que acompanham a vida inteira — dentro e fora da escola.</p>
+        </header>
+        <ol class="skills">
+          <li class="skill reveal"><span class="skill-n">01</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-logic"/></svg></span><h3>Raciocínio lógico</h3><p>Analisar posições, relacionar causa e consequência e escolher o melhor lance a partir de critérios claros.</p></li>
+          <li class="skill reveal"><span class="skill-n">02</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-focus"/></svg></span><h3>Concentração</h3><p>Manter a atenção na partida do primeiro ao último lance, observando detalhes que fazem diferença.</p></li>
+          <li class="skill reveal"><span class="skill-n">03</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-plan"/></svg></span><h3>Planejamento</h3><p>Pensar antes de agir, traçar objetivos e prever as respostas do adversário — jogada após jogada.</p></li>
+          <li class="skill reveal"><span class="skill-n">04</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-discipline"/></svg></span><h3>Disciplina</h3><p>Respeitar regras, tempo e adversário, construindo rotinas de estudo e de treino.</p></li>
+          <li class="skill reveal"><span class="skill-n">05</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><h3>Inteligência emocional</h3><p>Lidar com vitórias e derrotas, controlar a ansiedade e aprender com os próprios erros.</p></li>
+          <li class="skill reveal"><span class="skill-n">06</span><span class="skill-ic"><svg aria-hidden="true"><use href="#i-people"/></svg></span><h3>Inclusão social</h3><p>No tabuleiro, todos começam com as mesmas peças: um espaço de convivência, respeito e pertencimento.</p></li>
+        </ol>
+        <p class="note center reveal">As competências descritas são as trabalhadas pelas atividades do projeto. Elas não representam resultados mensurados.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. GALERIA ============ -->
+    <section class="section section-gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head split">
+          <div>
+            <p class="kicker reveal">Galeria de transformação</p>
+            <h2 id="gallery-title" class="section-title reveal">Cada partida, uma <span class="hl">nova oportunidade.</span></h2>
+          </div>
+          <p class="section-sub reveal">Registros reais das atividades do projeto. Toque em uma foto para ampliar.</p>
+        </header>
+        <div class="gallery" id="gallery" role="list"></div>
+        <div class="center"><button class="btn btn-ghost" type="button" id="gallery-more" hidden>Ver mais fotos</button></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. LEI DE INCENTIVO ============ -->
+    <section class="section section-law" id="lei" aria-labelledby="law-title">
+      <div class="container law-grid">
+        <div class="law-hero">
+          <p class="kicker reveal">Entenda a Lei de Incentivo ao Esporte</p>
+          <h2 id="law-title" class="section-title reveal">Você pode transformar parte do seu imposto em <span class="hl">oportunidades.</span></h2>
+          <div class="big-seven reveal" aria-label="Até 7% do imposto devido">
+            <span class="ate">ATÉ</span><span class="num">7<small>%</small></span>
+            <span class="cap">do Imposto de Renda devido</span>
+          </div>
+          <p class="lead reveal">Pessoas físicas que fazem a declaração de Imposto de Renda pelo <strong>modelo completo</strong> (com deduções legais) podem destinar até 7% do imposto devido a projetos esportivos aprovados, observadas as condições e os limites legais compartilhados com outros incentivos fiscais.</p>
+        </div>
+
+        <div class="law-points">
+          <article class="point reveal"><span class="point-ic"><svg aria-hidden="true"><use href="#i-calc"/></svg></span><div><h3>O cálculo parte do imposto devido</h3><p>O percentual incide sobre o <strong>imposto devido</strong> apurado na declaração anual — e não sobre o saldo a pagar ou a restituir.</p></div></article>
+          <article class="point reveal"><span class="point-ic"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><div><h3>Contribuição pelos procedimentos oficiais</h3><p>O valor é depositado na <strong>conta bancária específica do projeto</strong>, aberta em nome do proponente, conforme a regulamentação.</p></div></article>
+          <article class="point reveal"><span class="point-ic"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span><div><h3>Primeiro você contribui, depois declara</h3><p>Você realiza a doação, recebe o recibo e, depois, informa o valor na declaração do ano correspondente.</p></div></article>
+          <article class="point reveal"><span class="point-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>A dedução depende das condições legais</h3><p>É preciso respeitar os limites, usar o modelo completo e não ter vínculo com o proponente, entre outras exigências.</p></div></article>
+          <article class="point reveal"><span class="point-ic"><svg aria-hidden="true"><use href="#i-external"/></svg></span><div><h3>Não é uma transferência automática</h3><p>A Receita Federal não envia o seu imposto ao projeto. A iniciativa da contribuição é sempre sua.</p></div></article>
+        </div>
+
+        <div class="law-flow reveal" aria-label="Exemplo do caminho do valor">
+          <div class="flow-step"><span>Imposto devido</span><strong>R$ 10.000</strong></div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step gold"><span>Você destina até 7%</span><strong>R$ 700</strong></div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-step"><span>Na declaração</span><strong>R$ 700 deduzidos</strong></div>
+          <p class="flow-note">Exemplo ilustrativo, sem outras destinações incentivadas. O valor deduzido aparece como restituição maior ou imposto a pagar menor.</p>
+        </div>
+
+        <aside class="law-sources reveal">
+          <p><strong>Base legal vigente:</strong> <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp222.htm" target="_blank" rel="noopener" data-link="lc222">Lei Complementar nº 222/2025</a> (que tornou permanente o incentivo ao esporte e revogou a Lei nº 11.438/2006) e <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12861.htm" target="_blank" rel="noopener" data-link="decreto">Decreto nº 12.861/2026</a>. Mais informações no portal do <a href="https://www.gov.br/esporte/pt-br/acoes-e-programas/lei-de-incentivo-ao-esporte" target="_blank" rel="noopener" data-link="ministerio">Ministério do Esporte</a>.</p>
+          <p class="muted">Textos revisados em <span data-bind="tax.reviewedAt" data-format="date">03/12/2026</span>. Este conteúdo é informativo e não substitui a orientação de um contador.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 6. SIMULADOR ============ -->
+    <section class="section section-calc" id="simulador" aria-labelledby="calc-title">
+      <div class="container">
+        <header class="section-head center">
+          <p class="kicker reveal">Simulador de contribuição</p>
+          <h2 id="calc-title" class="section-title reveal">Descubra quanto do seu imposto <span class="hl">pode jogar a favor da educação.</span></h2>
+          <p class="section-sub reveal">Os cálculos são feitos apenas no seu navegador. Nenhum dado digitado é enviado ou armazenado.</p>
+        </header>
+
+        <div class="calc reveal">
+          <form class="calc-form" id="calc-form" novalidate autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <label for="in-devido">Imposto de Renda devido estimado no ano</label>
+              <div class="money"><span aria-hidden="true">R$</span><input id="in-devido" inputmode="numeric" type="text" placeholder="0,00" aria-describedby="help-devido"></div>
+              <p class="help" id="help-devido">Valor do “Imposto devido” da sua declaração (não o saldo a pagar). <a href="https://www27.receita.fazenda.gov.br/simulador-irpf/" target="_blank" rel="noopener" data-link="simuladorRF">Simulador da Receita</a></p>
+              <div class="chips" role="group" aria-label="Exemplos de imposto devido">
+                <button type="button" data-value="5000">R$ 5 mil</button>
+                <button type="button" data-value="10000">R$ 10 mil</button>
+                <button type="button" data-value="20000">R$ 20 mil</button>
+                <button type="button" data-value="30000">R$ 30 mil</button>
+                <button type="button" data-value="50000">R$ 50 mil</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="in-outras">Outras destinações incentivadas no mesmo limite</label>
+              <div class="money"><span aria-hidden="true">R$</span><input id="in-outras" inputmode="numeric" type="text" placeholder="0,00" aria-describedby="help-outras"></div>
+              <p class="help" id="help-outras">Ex.: Fundos da Criança e do Adolescente, projetos culturais (Rouanet) e audiovisuais, no mesmo ano. Deixe em branco se não houver.</p>
+            </div>
+            <div class="field" id="field-amount" hidden>
+              <label for="in-valor">Quanto deseja destinar ao Xadrez que Educa? <output id="out-valor-label" for="in-valor"></output></label>
+              <input id="in-valor" type="range" min="0" max="0" step="10" value="0" aria-describedby="help-valor">
+              <p class="help" id="help-valor">Por padrão, o simulador usa o limite máximo estimado. Ajuste se quiser contribuir com menos.</p>
+            </div>
+            <p class="calc-warning" id="calc-warning" role="status" hidden></p>
+          </form>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 220 220" role="img" aria-labelledby="ring-desc">
+                <title id="ring-desc">Proporção do imposto devido destinada ao projeto</title>
+                <circle class="ring-track" cx="110" cy="110" r="88"/>
+                <circle class="ring-other" cx="110" cy="110" r="88" pathLength="1000" stroke-dasharray="0 1000"/>
+                <circle class="ring-project" cx="110" cy="110" r="88" pathLength="1000" stroke-dasharray="0 1000"/>
+              </svg>
+              <div class="ring-center"><span id="r-pct-big">0%</span><small>do imposto devido<br>para o projeto</small></div>
+            </div>
+            <dl class="results">
+              <div class="res"><dt>Limite estimado de contribuição</dt><dd id="r-limite">R$ 0,00</dd></div>
+              <div class="res hot"><dt>Valor potencialmente destinado ao projeto</dt><dd id="r-valor">R$ 0,00</dd></div>
+              <div class="res"><dt>Percentual do imposto devido</dt><dd id="r-pct">0,00%</dd></div>
+              <div class="res"><dt>Imposto devido estimado após as deduções informadas</dt><dd id="r-apos">R$ 0,00</dd></div>
+            </dl>
+            <div class="bar-7" aria-hidden="true">
+              <div class="bar-7-label"><span>Limite de 7%</span><span id="r-bar-label"></span></div>
+              <div class="bar-7-track"><i class="b-other"></i><i class="b-project"></i></div>
+              <div class="legend"><span class="lg-project">Xadrez que Educa</span><span class="lg-other">Outras destinações</span><span class="lg-free">Restante do limite</span></div>
+            </div>
+            <a class="btn btn-primary btn-lg btn-block" id="calc-cta" href="#" data-wa="simulacao">
+              <svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg> Quero contribuir com esse valor
+            </a>
+          </div>
+        </div>
+
+        <details class="calc-examples reveal">
+          <summary>Ver exemplos (sem outras destinações)</summary>
+          <table>
+            <thead><tr><th scope="col">Imposto devido</th><th scope="col">Contribuição potencial (7%)</th></tr></thead>
+            <tbody>
+              <tr><td>R$ 5.000</td><td>R$ 350</td></tr>
+              <tr><td>R$ 10.000</td><td>R$ 700</td></tr>
+              <tr><td>R$ 20.000</td><td>R$ 1.400</td></tr>
+              <tr><td>R$ 30.000</td><td>R$ 2.100</td></tr>
+              <tr><td>R$ 50.000</td><td>R$ 3.500</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p class="disclaimer reveal"><strong>Simulação exclusivamente estimativa.</strong> Os valores precisam ser confirmados pelo contribuinte ou por seu contador com base na declaração completa. O limite de 7% é compartilhado com outras deduções de incentivo previstas em lei.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. COMO CONTRIBUIR ============ -->
+    <section class="section section-steps" id="como-contribuir" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head center">
+          <p class="kicker reveal">Como contribuir</p>
+          <h2 id="steps-title" class="section-title reveal">Cinco lances até a <span class="hl">sua contribuição.</span></h2>
+        </header>
+        <ol class="timeline" id="timeline">
+          <li class="tl-step reveal"><span class="tl-num">01</span><span class="tl-ic"><svg aria-hidden="true"><use href="#i-calc"/></svg></span><h3>Calcule</h3><p>Verifique o valor estimado disponível para destinação.</p><a href="#simulador" class="tl-link">Abrir simulador →</a></li>
+          <li class="tl-step reveal"><span class="tl-num">02</span><span class="tl-ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Entre em contato</h3><p>Converse com a equipe responsável pelo projeto.</p><a href="#" class="tl-link" data-wa="pf">Falar no WhatsApp →</a></li>
+          <li class="tl-step reveal"><span class="tl-num">03</span><span class="tl-ic"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><h3>Realize a contribuição</h3><p>Efetue o depósito ou transferência seguindo as orientações oficiais e utilizando a conta específica do projeto.</p>
+            <div class="bank-box" id="bank-box"></div>
+          </li>
+          <li class="tl-step reveal"><span class="tl-num">04</span><span class="tl-ic"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span><h3>Receba o recibo</h3><p>Solicite o comprovante oficial da contribuição, emitido pelo proponente.</p></li>
+          <li class="tl-step reveal"><span class="tl-num">05</span><span class="tl-ic"><svg aria-hidden="true"><use href="#i-file"/></svg></span><h3>Declare</h3><p>Informe a contribuição na declaração de Imposto de Renda correspondente, seguindo as orientações da Receita Federal (ficha “<span data-bind="tax.declarationForm">Doações Efetuadas</span>”, código <span data-bind="tax.declarationCode">43</span>).</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 8. META ============ -->
+    <section class="section section-goal" id="meta" aria-labelledby="goal-title">
+      <div class="goal-bg" aria-hidden="true"></div>
+      <div class="container goal-inner">
+        <p class="kicker reveal">Meta de captação</p>
+        <h2 id="goal-title" class="section-title reveal">Uma meta. <span class="hl">Muitas vidas.</span></h2>
+        <p class="goal-amount reveal" aria-label="Valor autorizado para captação: R$ 461.437,50">
+          <span class="cur">R$</span><span data-count-money="461437.50" data-bind-money="funding.goal">461.437,50</span>
+        </p>
+        <p class="goal-label reveal">valor autorizado para captação, conforme publicação no Diário Oficial da União</p>
+
+        <div class="goal-progress" id="goal-progress" hidden>
+          <div class="progress-track"><div class="progress-fill" id="goal-fill"></div></div>
+          <dl class="goal-stats">
+            <div><dt>Captado</dt><dd id="g-raised"></dd></div>
+            <div><dt>Restante</dt><dd id="g-left"></dd></div>
+            <div><dt>Da meta</dt><dd id="g-pct"></dd></div>
+            <div id="g-contrib-wrap" hidden><dt>Contribuintes</dt><dd id="g-contrib"></dd></div>
+          </dl>
+          <p class="muted small" id="g-updated"></p>
+        </div>
+
+        <div class="countdown reveal" aria-labelledby="cd-title">
+          <p id="cd-title" class="cd-title">Tempo restante para a captação, até <strong data-bind="funding.deadline" data-format="date">15/09/2027</strong></p>
+          <div class="cd-grid" role="timer" aria-live="off">
+            <div><strong id="cd-d">—</strong><span>dias</span></div>
+            <div><strong id="cd-h">—</strong><span>horas</span></div>
+            <div><strong id="cd-m">—</strong><span>minutos</span></div>
+            <div><strong id="cd-s">—</strong><span>segundos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. TRANSPARÊNCIA ============ -->
+    <section class="section section-trust" id="transparencia" aria-labelledby="trust-title">
+      <div class="container">
+        <header class="section-head center">
+          <p class="kicker reveal">Transparência e segurança</p>
+          <h2 id="trust-title" class="section-title reveal">Transformação social <span class="hl">com transparência.</span></h2>
+          <p class="section-sub reveal">Projeto aprovado e com captação autorizada pela Comissão Técnica vinculada ao Ministério do Esporte, com publicação no Diário Oficial da União.</p>
+        </header>
+
+        <div class="trust-grid">
+          <dl class="dossier reveal">
+            <div><dt>Órgão</dt><dd>Ministério do Esporte</dd></div>
+            <div><dt>Registro oficial</dt><dd>nº <span data-bind="project.registry">2501604</span></dd></div>
+            <div><dt>Processo</dt><dd>nº <span data-bind="project.process">71000.066738/2025-44</span></dd></div>
+            <div><dt>Proponente</dt><dd data-bind="project.proponent">Clube de Xadrez de Goiás</dd></div>
+            <div><dt>CNPJ</dt><dd data-bind="project.cnpj">26.337.309/0001-65</dd></div>
+            <div><dt>Deliberação</dt><dd>nº <span data-bind="project.deliberationShort">1.762</span>, de 23/09/2025</dd></div>
+            <div><dt>Publicação no DOU</dt><dd data-bind="project.douDate" data-format="date">24/09/2025</dd></div>
+            <div><dt>Valor autorizado</dt><dd data-bind="funding.goal" data-format="money">R$ 461.437,50</dd></div>
+            <div><dt>Prazo de captação</dt><dd data-bind="funding.deadline" data-format="date">15/09/2027</dd></div>
+            <div><dt>Manifestação</dt><dd data-bind="project.category">Desporto Educacional</dd></div>
+          </dl>
+
+          <div class="doc-card reveal">
+            <div class="doc-head">
+              <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
+              <div><strong>Diário Oficial da União</strong><span data-bind="documents.dou.edition">Seção 1 · Nº 182 · 24/09/2025 · Página 26</span></div>
+            </div>
+            <figure class="doc-excerpt" id="doc-excerpt">
+              <div class="excerpt-frame">
+                <img src="assets/docs/dou-trecho-projeto.png" alt="Trecho original do Diário Oficial da União referente ao projeto Xadrez que Educa: processo 71000.066738/2025-44, proponente Clube de Xadrez de Goiás, registro 2501604, valor autorizado R$ 461.437,50, período de captação até 15/09/2027." width="1106" height="348" loading="lazy">
+                <div class="bank-mask" id="excerpt-mask" hidden><span>Dados bancários informados pela equipe no atendimento</span></div>
+              </div>
+              <figcaption>Recorte do documento original — <span data-bind="documents.dou.item">Anexo I, item 31</span>. Nenhum conteúdo foi alterado.</figcaption>
+            </figure>
+            <div class="doc-actions">
+              <button class="btn btn-primary" type="button" id="btn-view-doc"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Visualizar publicação oficial</button>
+              <a class="btn btn-ghost" id="btn-download-doc" href="assets/docs/dou-2025-09-24.pdf" download="DOU-2025-09-24-Xadrez-que-Educa.pdf"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Baixar documento</a>
+              <a class="btn btn-ghost" id="btn-verify-doc" href="https://www.in.gov.br/autenticidade.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Verificar autenticidade</a>
+            </div>
+            <p class="auth-code">Código de autenticidade: <code id="auth-code" data-bind="documents.dou.authCode">05152025092400026</code>
+              <button type="button" class="copy-btn" data-copy-from="auth-code" aria-label="Copiar código de autenticidade"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </p>
+            <p class="muted small">A verificação é feita no portal oficial da Imprensa Nacional: cole o código acima no campo indicado.</p>
+          </div>
+        </div>
+
+        <div class="logos-strip reveal" id="logos-strip">
+          <div class="logo-group">
+            <span class="logo-label">Realização</span>
+            <div class="logo-row" id="logos-realizacao">
+              <img src="assets/img/logos/xadrez-que-educa-256.png" alt="Xadrez que Educa" width="72" height="72" data-logo="project">
+              <span class="proponent-name" data-bind="project.proponent">Clube de Xadrez de Goiás</span>
+            </div>
+          </div>
+          <div class="logo-group" id="logos-institutional-group" hidden>
+            <span class="logo-label">Incentivo</span>
+            <div class="logo-row" id="logos-institutional"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CONTADORES ============ -->
+    <section class="section section-acc" id="contadores" aria-labelledby="acc-title">
+      <div class="container acc-grid">
+        <div class="acc-copy">
+          <p class="kicker reveal">Área especial para contadores</p>
+          <h2 id="acc-title" class="section-title reveal">Contadores também podem <span class="hl">transformar futuros.</span></h2>
+          <p class="lead reveal">Profissionais de contabilidade podem ajudar seus clientes a identificar os limites legais disponíveis para contribuições incentivadas — e transformar o escritório em um multiplicador da iniciativa.</p>
+          <ul class="checklist reveal">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Identifique clientes que declaram pelo modelo completo e têm imposto devido.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Estime 7% do imposto devido e desconte outras destinações que compartilham o limite.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Oriente a contribuição dentro do ano-calendário, na conta específica do projeto.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Guarde o recibo e informe na ficha “Doações Efetuadas”, código <span data-bind="tax.declarationCode">43</span>.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Confira se o contribuinte não tem vínculo com o proponente (art. 5º da LC nº 222/2025).</span></li>
+          </ul>
+        </div>
+        <div class="acc-cards">
+          <article class="acc-card reveal">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Documentação oficial</h3>
+            <ul class="link-list">
+              <li><a href="assets/docs/dou-2025-09-24.pdf" target="_blank" rel="noopener">Publicação no DOU (PDF original)</a></li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp222.htm" target="_blank" rel="noopener" data-link="lc222">Lei Complementar nº 222/2025</a></li>
+              <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12861.htm" target="_blank" rel="noopener" data-link="decreto">Decreto nº 12.861/2026</a></li>
+              <li><a href="https://www.gov.br/esporte/pt-br/acoes-e-programas/lei-de-incentivo-ao-esporte" target="_blank" rel="noopener" data-link="ministerio">Lei de Incentivo — Ministério do Esporte</a></li>
+            </ul>
+          </article>
+          <article class="acc-card reveal">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Materiais da campanha</h3>
+            <ul class="link-list" id="materials-list"></ul>
+          </article>
+          <article class="acc-card reveal">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Compartilhe com seus clientes</h3>
+            <div class="share-row">
+              <button class="btn btn-ghost btn-sm" type="button" data-share><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Compartilhar</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy-link><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Copiar link</button>
+            </div>
+          </article>
+          <article class="acc-card highlight reveal">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg> Atendimento a contadores</h3>
+            <p>Fale direto com a equipe e receba os materiais para apresentar aos clientes.</p>
+            <a class="btn btn-primary" href="#" data-wa="contador"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg> Falar com a equipe</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. FAQ ============ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <header class="faq-head">
+          <p class="kicker reveal">Perguntas frequentes</p>
+          <h2 id="faq-title" class="section-title reveal">Tire suas <span class="hl">dúvidas.</span></h2>
+          <p class="section-sub reveal">Respostas baseadas na legislação vigente e em orientações oficiais. Em caso de dúvida específica, consulte seu contador.</p>
+          <div class="faq-ctas reveal">
+            <a class="btn btn-ghost btn-sm" href="#" data-wa="geral">Outra dúvida? Fale conosco</a>
+            <a class="btn btn-ghost btn-sm" href="#" data-wa="empresa">Sou empresa</a>
+          </div>
+        </header>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 12. CHAMADA FINAL ============ -->
+    <section class="section section-final" id="participe" aria-labelledby="final-title">
+      <div class="final-photo" data-photo-bg="final" aria-hidden="true" style="background-image:url('assets/img/fotos/foto-14.webp')"></div>
+      <div class="final-overlay" aria-hidden="true"></div>
+      <div class="container final-grid">
+        <div class="final-copy">
+          <p class="kicker reveal">Seu imposto. Nosso futuro.</p>
+          <h2 id="final-title" class="final-title reveal">A próxima jogada <span class="hl">é sua.</span></h2>
+          <p class="lead reveal">Seu Imposto de Renda pode se transformar em educação, inclusão e novas oportunidades.</p>
+          <p class="lead strong reveal">Apoie o Xadrez que Educa.</p>
+          <a class="btn btn-primary btn-xl reveal" href="#" data-wa="pf">QUERO TRANSFORMAR VIDAS</a>
+          <p class="final-meta reveal">
+            <span><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg> WhatsApp oficial: <a href="#" data-wa="geral" data-bind="contact.whatsappDisplay">(62) 98477-4698</a></span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Captação até <strong data-bind="funding.deadline" data-format="date">15/09/2027</strong></span>
+          </p>
+          <div class="share-row reveal" aria-label="Compartilhar a campanha">
+            <button class="btn btn-ghost btn-sm" type="button" data-share><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Compartilhar</button>
+            <a class="btn btn-ghost btn-sm" href="#" data-share-to="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" href="#" data-share-to="facebook" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn btn-ghost btn-sm" href="#" data-share-to="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy-link><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Copiar link</button>
+          </div>
+        </div>
+        <div class="qr-card reveal">
+          <div class="qr" id="qr" role="img" aria-label="QR Code para conversar com a equipe pelo WhatsApp"></div>
+          <p><strong>Aponte a câmera</strong> e fale com a equipe pelo WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logos/xadrez-que-educa-256.png" alt="Xadrez que Educa" width="72" height="72" loading="lazy" data-logo="project">
+        <div><p><strong>Xadrez que Educa</strong><br>Projeto de <span data-bind="project.proponent">Clube de Xadrez de Goiás</span><br>CNPJ <span data-bind="project.cnpj">26.337.309/0001-65</span> · <span data-bind="project.city">Goianira/GO</span></p>
+        <p class="footer-extra" id="footer-extra"><span>Circuito de Xadrez Escolar</span></p></div>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="#projeto">O projeto</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#transparencia">Transparência</a></li>
+          <li><a href="#contadores">Para contadores</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <a class="btn btn-ghost btn-sm" href="#" data-wa="geral"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg> <span data-bind="contact.whatsappDisplay">(62) 98477-4698</span></a>
+        <p class="muted small">Este site não utiliza cookies de rastreamento e não armazena os valores digitados no simulador.</p>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Conteúdo informativo. As simulações são estimativas e não substituem a orientação de um contador. Base legal: Lei Complementar nº 222/2025 e Decreto nº 12.861/2026.</p>
+      <p>© <span id="year">2026</span> Clube de Xadrez de Goiás. Fotografias reais das atividades do projeto.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="wa-float" href="#" data-wa="geral" aria-label="Conversar com a equipe pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-whats"/></svg><span class="wa-float-label">Fale conosco</span>
+  </a>
+
+  <!-- Lightbox da galeria -->
+  <dialog class="lightbox" id="lightbox" aria-label="Visualizador de fotos">
+    <button class="lb-close" type="button" data-lb="close" aria-label="Fechar">×</button>
+    <button class="lb-nav prev" type="button" data-lb="prev" aria-label="Foto anterior">‹</button>
+    <figure class="lb-figure"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav next" type="button" data-lb="next" aria-label="Próxima foto">›</button>
+    <p class="lb-count" id="lb-count" aria-live="polite"></p>
+  </dialog>
+
+  <!-- Visualizador do documento oficial -->
+  <dialog class="docviewer" id="docviewer" aria-labelledby="dv-title">
+    <div class="dv-bar">
+      <strong id="dv-title">Diário Oficial da União — <span data-bind="documents.dou.edition">Seção 1 · Nº 182 · 24/09/2025 · Página 26</span></strong>
+      <div class="dv-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="dv-zoom" aria-pressed="false">Ampliar</button>
+        <a class="btn btn-ghost btn-sm" href="assets/docs/dou-2025-09-24.pdf" target="_blank" rel="noopener" id="dv-pdf">Abrir PDF original</a>
+        <button class="btn btn-primary btn-sm" type="button" data-dv="close">Fechar</button>
+      </div>
+    </div>
+    <div class="dv-body" id="dv-body">
+      <div class="dv-page" id="dv-page">
+        <img id="dv-img" src="" alt="Página 26 da Seção 1 do Diário Oficial da União de 24/09/2025, com o projeto Xadrez que Educa destacado" width="1754" height="2481">
+        <span class="dv-highlight" id="dv-highlight"><em>Xadrez que Educa</em></span>
+        <span class="dv-bankmask" id="dv-bankmask" hidden></span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
