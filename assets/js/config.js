@@ -18,8 +18,7 @@ window.XQE_CONFIG = {
   /* ------------------------------------------------------------------ */
   site: {
     // Endereço final do site (usado no compartilhamento e no QR Code de divulgação).
-    // PENDENTE: substituir pelo domínio/URL do GitHub Pages definitivo.
-    url: "https://SEU-USUARIO.github.io/xadrez-que-educa/",
+    url: "https://circuitodexadrezescolar.github.io/xadrezqueeduca/",
     title: "Xadrez que Educa | Uma jogada que transforma vidas",
     description: "Conheça o Xadrez que Educa e descubra como destinar parte do seu Imposto de Renda para apoiar a educação e transformar vidas por meio do esporte.",
     shareText: "Conheça o Xadrez que Educa: você pode destinar parte do seu Imposto de Renda para levar xadrez e educação a cerca de 1.200 estudantes."

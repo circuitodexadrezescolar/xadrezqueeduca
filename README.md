@@ -5,7 +5,7 @@ Site estático (HTML, CSS e JavaScript puros, sem build), pronto para GitHub Pag
 ## Publicar no GitHub Pages
 1. Crie um repositório (ex.: `xadrez-que-educa`) e envie **todo o conteúdo desta pasta** para a raiz.
 2. No GitHub: *Settings → Pages → Source: Deploy from a branch → main / (root)*.
-3. Troque `https://SEU-USUARIO.github.io/xadrez-que-educa/` pela URL final em:
+3. Endereço atual: `https://circuitodexadrezescolar.github.io/xadrezqueeduca/` (se mudar o domínio, atualize em):
    - `assets/js/config.js` (`site.url`)
    - `index.html` (canonical, `og:url`, `og:image`, `twitter:image`)
    - `robots.txt` e `sitemap.xml`
@@ -44,7 +44,6 @@ assets/docs/               PDF original do DOU + página renderizada + recorte d
 - Não coloque senhas, tokens ou dados confidenciais em `config.js`: o arquivo é público.
 
 ## Pendências / a confirmar
-- URL definitiva do site (ver acima).
 - Liberação para exibir os dados bancários publicamente.
 - Logomarcas institucionais oficiais e respectivos manuais de aplicação.
 - Logomarca em alta resolução (a recebida tem 320 px).
